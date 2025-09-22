@@ -1,5 +1,15 @@
 import VpnProxyDetect from './NativeVpnProxyDetect';
 
-export function multiply(a: number, b: number): number {
-  return VpnProxyDetect.multiply(a, b);
+export function detectVPN(): Promise<boolean> {
+  return VpnProxyDetect.detectVPN();
 }
+
+export function detectProxy(): Promise<boolean> {
+  return VpnProxyDetect.detectProxy();
+}
+
+// Default export for backward compatibility
+export default {
+  detectVPN,
+  detectProxy,
+};
